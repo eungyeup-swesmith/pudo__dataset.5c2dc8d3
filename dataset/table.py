@@ -427,7 +427,7 @@ class Table(object):
             if not self.has_column(column):
                 clauses.append(false())
             elif isinstance(value, (list, tuple, set)):
-                clauses.append(self._generate_clause(column, "in", value))
+                clauses.append(self._generate_clause(column, "not in", value))
             elif isinstance(value, dict):
                 for op, op_value in value.items():
                     clauses.append(self._generate_clause(column, op, op_value))
