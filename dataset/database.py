@@ -235,6 +235,7 @@ class Database(object):
             primary_type, str
         ), "Text-based primary_type support is dropped, use db.types."
         table_name = normalize_table_name(table_name)
+        primary_increment = primary_increment or True
         with self.lock:
             if table_name not in self._tables:
                 self._tables[table_name] = Table(
