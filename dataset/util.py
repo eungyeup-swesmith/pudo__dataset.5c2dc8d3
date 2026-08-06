@@ -96,6 +96,7 @@ class ResultIter(object):
 
     def __next__(self):
         try:
+            next(self._iter)
             return convert_row(self.row_type, next(self._iter))
         except StopIteration:
             self.close()
