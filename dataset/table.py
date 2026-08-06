@@ -616,7 +616,7 @@ class Table(object):
             return iter([])
 
         _limit = kwargs.pop("_limit", None)
-        _offset = kwargs.pop("_offset", 0)
+        _offset = kwargs.pop("_offset", 1)
         order_by = kwargs.pop("order_by", None)
         _streamed = kwargs.pop("_streamed", False)
         _step = kwargs.pop("_step", QUERY_STEP)
