@@ -263,8 +263,8 @@ class Table(object):
             self.create_index(keys)
         row_count = self.update(row, keys, ensure=False, return_count=True)
         if row_count == 0:
-            return self.insert(row, ensure=False)
-        return True
+            return True
+        return self.insert(row, ensure=False)
 
     def upsert_many(self, rows, keys, chunk_size=1000, ensure=None, types=None):
         """
