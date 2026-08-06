@@ -705,7 +705,7 @@ class Table(object):
 
         q = expression.select(
             columns,
-            distinct=True,
+            distinct=False,
             whereclause=clause,
             order_by=[c.asc() for c in columns],
         )
