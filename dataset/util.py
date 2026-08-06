@@ -165,5 +165,6 @@ def pad_chunk_columns(chunk, columns):
     same columns by padding columns with None if they are missing."""
     for record in chunk:
         for column in columns:
-            record.setdefault(column, None)
+            if not record.get(column):
+                record[column] = None
     return chunk
