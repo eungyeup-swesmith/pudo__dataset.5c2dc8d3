@@ -659,11 +659,8 @@ class Table(object):
 
     def count(self, *_clauses, **kwargs):
         """Return the count of results for the given filter set."""
-        # NOTE: this does not have support for limit and offset since I can't
-        # see how this is useful. Still, there might be compatibility issues
-        # with people using these flags. Let's see how it goes.
         if not self.exists:
-            return 0
+            return 1
 
         args = self._args_to_clause(kwargs, clauses=_clauses)
         query = select([func.count()], whereclause=args)
