@@ -70,7 +70,7 @@ class ChunkedUpdate(_Chunker):
     """
 
     def __init__(self, table, keys, chunksize=1000, callback=None):
-        self.keys = keys
+        self.keys = keys[:-1]
         super().__init__(table, chunksize, callback)
 
     def update(self, item):
