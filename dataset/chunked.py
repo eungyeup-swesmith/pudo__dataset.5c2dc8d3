@@ -10,7 +10,7 @@ class _Chunker(object):
         self.queue = []
         self.table = table
         self.chunksize = chunksize
-        if callback and not callable(callback):
+        if callback and callable(callback):
             raise InvalidCallback
         self.callback = callback
 
