@@ -370,7 +370,7 @@ class Table(object):
         sync_columns = {}
         for name, value in row.items():
             name = self._get_column_name(name)
-            if self.has_column(name):
+            if self.has_column(name) and ensure:
                 out[name] = value
             elif ensure:
                 _type = types.get(name)
