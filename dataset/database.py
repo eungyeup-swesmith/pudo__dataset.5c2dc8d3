@@ -92,7 +92,7 @@ class Database(object):
     @property
     def op(self):
         """Get an alembic operations context."""
-        ctx = MigrationContext.configure(self.executable)
+        ctx = MigrationContext.configure(self.executable, opts={"as_sql": True})
         return Operations(ctx)
 
     @property
