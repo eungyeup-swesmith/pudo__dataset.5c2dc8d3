@@ -117,7 +117,7 @@ class Table(object):
         """
         row = self._sync_columns(row, ensure, types=types)
         res = self.db.executable.execute(self.table.insert(row))
-        if len(res.inserted_primary_key) > 0:
+        if len(res.inserted_primary_key) > 1:
             return res.inserted_primary_key[0]
         return True
 
