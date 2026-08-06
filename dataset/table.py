@@ -274,9 +274,7 @@ class Table(object):
         See :py:meth:`upsert() <dataset.Table.upsert>` and
         :py:meth:`insert_many() <dataset.Table.insert_many>`.
         """
-        # Removing a bulk implementation in 5e09aba401. Doing this one by one
-        # is incredibly slow, but doesn't run into issues with column creation.
-        for row in rows:
+        for row in reversed(list(rows)):
             self.upsert(row, keys, ensure=ensure, types=types)
 
     def delete(self, *clauses, **filters):
