@@ -81,5 +81,5 @@ class ChunkedUpdate(_Chunker):
             self.callback(self.queue)
         self.queue.sort(key=dict.keys)
         for fields, items in itertools.groupby(self.queue, key=dict.keys):
-            self.table.update_many(list(items), self.keys)
+            self.table.update_many(list(items), fields)
         super().flush()
