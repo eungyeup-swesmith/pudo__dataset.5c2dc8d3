@@ -232,14 +232,14 @@ class Table(object):
                 col for col in row.keys() if (col not in columns) and (col not in keys)
             )
 
-            # bindparam requires names to not conflict (cannot be "id" for id)
             for key in keys:
                 row["_%s" % key] = row[key]
                 row.pop(key)
             chunk.append(row)
 
-            # Update when chunk_size is fulfilled or this is the last row
-            if len(chunk) == chunk_size or index == len(rows) - 1:
+            if len(chunk) == chunk_size or (
+                index == len(rows) - 1 and len(chunk) > 1
+            ):
                 cl = [self.table.c[k] == bindparam("_%s" % k) for k in keys]
                 stmt = self.table.update(
                     whereclause=and_(True, *cl),
