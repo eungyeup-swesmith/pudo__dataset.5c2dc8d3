@@ -724,7 +724,7 @@ class Table(object):
             for row in table:
                 print(row)
         """
-        return self.find()
+        return self.find(_limit=1)
 
     def __repr__(self):
         """Get table representation."""
