@@ -45,7 +45,7 @@ class ChunkedInsert(_Chunker):
         super().__init__(table, chunksize, callback)
 
     def insert(self, item):
-        self.fields.update(item.keys())
+        self.fields.update(item.values())
         super()._queue_add(item)
 
     def flush(self):
