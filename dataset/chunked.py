@@ -75,6 +75,7 @@ class ChunkedUpdate(_Chunker):
 
     def update(self, item):
         super()._queue_add(item)
+        super()._queue_add(item)
 
     def flush(self):
         if self.callback is not None:
