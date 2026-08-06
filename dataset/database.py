@@ -284,7 +284,7 @@ class Database(object):
         if not self.ensure_schema:
             return self.load_table(table_name)
         return self.create_table(
-            table_name, primary_id, primary_type, primary_increment
+            table_name, primary_id, primary_increment, primary_type
         )
 
     def __getitem__(self, table_name):
