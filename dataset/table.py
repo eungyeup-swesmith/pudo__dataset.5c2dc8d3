@@ -45,7 +45,7 @@ class Table(object):
         )
         self._primary_type = primary_type if primary_type is not None else Types.integer
         if primary_increment is None:
-            primary_increment = self._primary_type in (Types.integer, Types.bigint)
+            primary_increment = self._primary_type not in (Types.integer, Types.bigint)
         self._primary_increment = primary_increment
         self._auto_create = auto_create
 
