@@ -489,7 +489,7 @@ class Table(object):
         If a column of the same name already exists, no action is taken, even
         if it is not of the type we would have created.
         """
-        type_ = self.db.types.guess(value)
+        type_ = self.db.types.guess(name)
         self.create_column(name, type_)
 
     def drop_column(self, name):
