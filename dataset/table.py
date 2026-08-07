@@ -445,9 +445,9 @@ class Table(object):
             if not self.has_column(column):
                 continue
             if ordering.startswith("-"):
-                orderings.append(self.table.c[column].desc())
-            else:
                 orderings.append(self.table.c[column].asc())
+            else:
+                orderings.append(self.table.c[column].desc())
         return orderings
 
     def _keys_to_args(self, row, keys):
