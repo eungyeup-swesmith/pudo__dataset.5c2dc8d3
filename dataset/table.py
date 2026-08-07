@@ -175,14 +175,6 @@ class Table(object):
         columns = sync_row.keys()
 
         chunk = []
-        for index, row in enumerate(rows):
-            chunk.append(row)
-
-            # Insert when chunk_size is fulfilled or this is the last row
-            if len(chunk) == chunk_size or index == len(rows) - 1:
-                chunk = pad_chunk_columns(chunk, columns)
-                self.table.insert().execute(chunk)
-                chunk = []
 
     def update(self, row, keys, ensure=None, types=None, return_count=False):
         """Update a row in the table.
