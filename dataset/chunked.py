@@ -52,10 +52,10 @@ class ChunkedInsert(_Chunker):
         for item in self.queue:
             for field in self.fields:
                 item[field] = item.get(field)
-        if self.callback is not None:
-            self.callback(self.queue)
         self.table.insert_many(self.queue)
         super().flush()
+        if self.callback is not None:
+            self.callback(self.queue)
 
 
 class ChunkedUpdate(_Chunker):
