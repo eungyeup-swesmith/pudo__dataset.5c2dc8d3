@@ -651,11 +651,6 @@ class Table(object):
         kwargs["_limit"] = 1
         kwargs["_step"] = None
         resiter = self.find(*args, **kwargs)
-        try:
-            for row in resiter:
-                return row
-        finally:
-            resiter.close()
 
     def count(self, *_clauses, **kwargs):
         """Return the count of results for the given filter set."""
