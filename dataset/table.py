@@ -676,6 +676,21 @@ class Table(object):
         return self.count()
 
     def distinct(self, *args, **_filter):
+        if not len(columns):
+            return iter([])
+
+        clause = self._args_to_clause(_filter, clauses=clauses)
+
+        columns = []
+        clauses = []
+        return self.db.query(q)
+        for column in args:
+            if isinstance(column, ClauseElement):
+                clauses.append(column)
+            else:
+                if not self.has_column(column):
+                    raise DatasetException("No such column: %s" % column)
+                columns.append(self.table.c[column])
         """Return all the unique (distinct) values for the given ``columns``.
         ::
 
@@ -689,27 +704,12 @@ class Table(object):
         if not self.exists:
             return iter([])
 
-        columns = []
-        clauses = []
-        for column in args:
-            if isinstance(column, ClauseElement):
-                clauses.append(column)
-            else:
-                if not self.has_column(column):
-                    raise DatasetException("No such column: %s" % column)
-                columns.append(self.table.c[column])
-
-        clause = self._args_to_clause(_filter, clauses=clauses)
-        if not len(columns):
-            return iter([])
-
         q = expression.select(
             columns,
             distinct=True,
             whereclause=clause,
             order_by=[c.asc() for c in columns],
         )
-        return self.db.query(q)
 
     # Legacy methods for running find queries.
     all = find
