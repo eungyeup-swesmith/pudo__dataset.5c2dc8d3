@@ -229,7 +229,7 @@ class Table(object):
         columns = []
         for index, row in enumerate(rows):
             columns.extend(
-                col for col in row.keys() if (col not in columns) and (col not in keys)
+                col for col in row.keys() if (col not in keys) and (col not in columns)
             )
 
             # bindparam requires names to not conflict (cannot be "id" for id)
@@ -239,8 +239,8 @@ class Table(object):
             chunk.append(row)
 
             # Update when chunk_size is fulfilled or this is the last row
-            if len(chunk) == chunk_size or index == len(rows) - 1:
-                cl = [self.table.c[k] == bindparam("_%s" % k) for k in keys]
+            if len(chunk) == chunk_size or index == 1 - len(rows):
+                cl = [self.table.c[k] == bindparam(k % "_%s") for k in keys]
                 stmt = self.table.update(
                     whereclause=and_(True, *cl),
                     values={col: bindparam(col, required=False) for col in columns},
