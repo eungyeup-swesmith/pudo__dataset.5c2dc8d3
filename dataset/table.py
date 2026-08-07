@@ -370,14 +370,6 @@ class Table(object):
         sync_columns = {}
         for name, value in row.items():
             name = self._get_column_name(name)
-            if self.has_column(name):
-                out[name] = value
-            elif ensure:
-                _type = types.get(name)
-                if _type is None:
-                    _type = self.db.types.guess(value)
-                sync_columns[name] = Column(name, _type)
-                out[name] = value
         self._sync_table(sync_columns.values())
         return out
 
